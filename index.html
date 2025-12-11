@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome启动页</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 左上角时间 -->
+        <div class="time-container">
+            <div id="current-date" class="date-display">2025年1月1日</div>
+            <div id="current-time" class="time-display">00:00:00</div>
+            <div class="timezone">北京时间</div>
+        </div>
+
+        <!-- 中间搜索区域 -->
+        <div class="search-center-section">
+            <div class="search-input-group">
+                <!-- 搜索引擎图标和下拉菜单 -->
+                <div class="search-engine-dropdown">
+                    <button class="search-engine-trigger" id="search-engine-trigger">
+                        <i class="fab fa-google" id="current-engine-icon"></i>
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                    </button>
+                    <div class="search-engine-menu" id="search-engine-menu">
+                        <div class="search-engine-option active" data-engine="google">
+                            <i class="fab fa-google"></i>
+                            <span>Google</span>
+                        </div>
+                        <div class="search-engine-option" data-engine="bing">
+                            <i class="fab fa-microsoft"></i>
+                            <span>Bing</span>
+                        </div>
+                        <div class="search-engine-option" data-engine="baidu">
+                            <i class="fab fa-baidu"></i>
+                            <span>百度</span>
+                        </div>
+                        <div class="search-engine-option" data-engine="youtube">
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube</span>
+                        </div>
+                        <div class="search-engine-option" data-engine="github">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 搜索输入框 -->
+                <input type="text" id="search-input" class="search-input" placeholder="输入搜索内容...">
+
+                <!-- 搜索按钮 -->
+                <button id="btn-search" class="search-button">
+                    确定
+                </button>
+            </div>
+        </div>
+
+        <!-- 快捷链接区域 -->
+        <div class="quick-links-container">
+            <div class="quick-links-header">
+                <h2><i class="fas fa-star"></i> 快捷标签页</h2>
+                <div class="quick-links-controls">
+                    <button id="btn-add-link" class="btn-control">
+                        <i class="fas fa-plus"></i> 添加
+                    </button>
+                    <button id="btn-reset-links" class="btn-control">
+                        <i class="fas fa-redo"></i> 重置
+                    </button>
+                </div>
+            </div>
+
+            <div class="quick-links-scroll-wrapper">
+                <div class="quick-links-scroll" id="quick-links-scroll">
+                    <div class="quick-links-grid" id="quick-links-grid">
+                        <!-- 快捷链接将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 添加快捷链接表单 -->
+            <div class="add-link-form" id="add-link-form">
+                <div class="form-row">
+                    <input type="text" id="link-name" placeholder="链接名称（如：谷歌搜索）" maxlength="20">
+                    <input type="url" id="link-url" placeholder="链接地址（如：https://www.google.com）">
+                    <select id="link-icon">
+                        <option value="fas fa-search">搜索</option>
+                        <option value="fas fa-envelope">邮箱</option>
+                        <option value="fas fa-shopping-cart">购物</option>
+                        <option value="fas fa-video">视频</option>
+                        <option value="fas fa-music">音乐</option>
+                        <option value="fas fa-newspaper">新闻</option>
+                        <option value="fas fa-graduation-cap">学习</option>
+                        <option value="fas fa-code">开发</option>
+                        <option value="fas fa-gamepad">游戏</option>
+                        <option value="fas fa-cloud">云存储</option>
+                    </select>
+                    <button id="btn-add-link-confirm" class="btn-primary">
+                        <i class="fas fa-check"></i> 确认
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设置区域 -->
+        <div class="settings-container">
+            <button id="btn-settings" class="settings-button">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 设置模态框 -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-cog"></i> 设置</h3>
+            <div class="settings-options">
+                <div class="settings-option">
+                    <label for="theme-select">主题颜色：</label>
+                    <select id="theme-select">
+                        <option value="light">浅色主题</option>
+                        <option value="dark">深色主题</option>
+                        <option value="blue">蓝色主题</option>
+                        <option value="green">绿色主题</option>
+                    </select>
+                </div>
+                <div class="settings-option">
+                    <label for="time-format">时间格式：</label>
+                    <select id="time-format">
+                        <option value="24">24小时制</option>
+                        <option value="12">12小时制</option>
+                    </select>
+                </div>
+                <div class="settings-option">
+                    <label>
+                        <input type="checkbox" id="show-seconds"> 显示秒数
+                    </label>
+                </div>
+                <div class="settings-option">
+                    <label>
+                        <input type="checkbox" id="auto-save"> 自动保存设置
+                    </label>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-save-settings" class="btn-primary">保存设置</button>
+                <button id="btn-close-settings" class="btn-secondary">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知 -->
+    <div class="notification" id="notification">
+        <p id="notification-text">操作成功！</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
